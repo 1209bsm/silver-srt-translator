@@ -31,7 +31,7 @@ if "last_mode" not in st.session_state:
 mode = st.radio(
     "번역 방향을 선택하세요:",
     [
-        "한글 자막 ➡️ 다국어 번역 (영어, 중국어, 일본어, 인도네시아어)",
+        "한글 자막 ➡️ 다국어 번역 (영어, 중국어, 일본어, 인도네시아어, 태국어)",
         "외국어 자막 ➡️ 한글 번역",
     ],
     horizontal=False,
@@ -44,6 +44,8 @@ LANGUAGES = {
     "중국어 번체 (Chinese Traditional)": {"code": "zh-tw", "suffix": "_ZH-TW.srt"},
     "일본어 (Japanese)": {"code": "ja", "suffix": "_JA.srt"},
     "인도네시아어 (Indonesian)": {"code": "id", "suffix": "_ID.srt"},
+    # 태국어 번역 및 개별/ZIP 다운로드 지원
+    "태국어 (Thai)": {"code": "th", "suffix": "_TH.srt"},
 }
 
 
@@ -156,7 +158,7 @@ if uploaded_file is not None:
                 data_dict = st.session_state.translated_data
 
                 # 다국어 번역 (결과물이 여러 개인 경우 ZIP 다운로드 제공)
-                if mode == "한글 자막 ➡️ 다국어 번역 (영어, 중국어, 일본어, 인도네시아어)" and len(data_dict) > 1:
+                if multi and len(data_dict) > 1:
                     zip_buffer = io.BytesIO()
                     with zipfile.ZipFile(
                         zip_buffer, "w", zipfile.ZIP_DEFLATED
